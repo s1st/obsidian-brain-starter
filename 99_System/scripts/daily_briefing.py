@@ -68,6 +68,8 @@ def fetch_ics_events(target: date) -> list[dict]:
             capture_output=True, text=True, timeout=20
         )
         ics_text = result.stdout
+        if not ics_text or "BEGIN:VCALENDAR" not in ics_text:
+            return []
     except (subprocess.TimeoutExpired, Exception):
         return []
 
